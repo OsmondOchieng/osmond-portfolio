@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import "./index.css";
 
@@ -7,7 +8,14 @@ type SectionId =
   | "services"
   | "experience"
   | "projects"
+  | "intelligence"
   | "contact";
+
+const EMAIL = "ochiengajwang21@gmail.com";
+const PHONE = "+254 784 975 138";
+
+const WHATSAPP_URL =
+  "https://wa.me/254784975138?text=Hello%20Osmond%2C%20I%20would%20like%20to%20discuss%20a%20project.";
 
 const navItems: { label: string; id: SectionId }[] = [
   { label: "Home", id: "home" },
@@ -15,572 +23,378 @@ const navItems: { label: string; id: SectionId }[] = [
   { label: "Services", id: "services" },
   { label: "Experience", id: "experience" },
   { label: "Projects", id: "projects" },
+  { label: "Data & AI", id: "intelligence" },
   { label: "Contact", id: "contact" },
 ];
 
-/* =========================================================
-   O + A UNIFIED GEOMETRIC EMBLEM
-   The O creates the outer structure.
-   The A is constructed into the same geometry.
-   ========================================================= */
+const services = [
+  {
+    icon: "▦",
+    title: "Information Systems",
+    description:
+      "Practical information systems support, administration and solutions that help organisations work more effectively.",
+  },
+  {
+    icon: "▥",
+    title: "Data Analytics & Business Intelligence",
+    description:
+      "Turning raw data into meaningful insights, reports and dashboards that support better decisions.",
+  },
+  {
+    icon: "⌘",
+    title: "Full-Stack Web Development",
+    description:
+      "Modern, responsive web experiences built around usability, performance and real business needs.",
+  },
+  {
+    icon: "⌁",
+    title: "Laptop Repair & Maintenance",
+    description:
+      "Computer troubleshooting, maintenance, software installation and practical technical support.",
+  },
+  {
+    icon: "▣",
+    title: "Phone Repair & Support",
+    description:
+      "Mobile device troubleshooting, software support and assistance with everyday phone technology.",
+  },
+  {
+    icon: "◉",
+    title: "Remote IT Support",
+    description:
+      "Reliable technical assistance, problem-solving and guidance for individuals and organisations.",
+  },
+  {
+    icon: "✎",
+    title: "CV & Resume Optimization",
+    description:
+      "Clear, professional CV presentation and improvement to help communicate your skills and experience.",
+  },
+  {
+    icon: "▤",
+    title: "Professional Documents",
+    description:
+      "Well-structured business documents, reports, proposals and other professional materials.",
+  },
+  {
+    icon: "✧",
+    title: "Presentations & Design",
+    description:
+      "Engaging presentations and visual communication materials designed to make ideas easier to understand.",
+  },
+];
 
-function OALogo({
-  size = 52,
-  light = false,
-}: {
-  size?: number;
-  light?: boolean;
-}) {
+const experiences = [
+  {
+    number: "01",
+    period: "July 2026 – Present",
+    organisation: "CPF Group",
+    role: "Data Analytics & Business Intelligence Intern",
+    description:
+      "Contributing to data analytics and business intelligence initiatives, including dashboard development, data integration and the use of technology to support organisational decision-making.",
+    technologies: ["React.js", "SQL", "Python", "JavaScript", "Data Analytics"],
+  },
+  {
+    number: "02",
+    period: "March – April 2026",
+    organisation: "Kenya Institute of Special Education (KISE)",
+    role: "External ICT Facilitator",
+    description:
+      "Supported ICT learning and facilitation activities, helping participants understand and apply relevant information and communication technology skills.",
+    technologies: ["ICT Training", "Digital Skills", "Technical Support"],
+  },
+  {
+    number: "03",
+    period: "March 2025 – March 2026",
+    organisation: "Public Service Commission / KISE",
+    role: "ICT Intern",
+    description:
+      "Provided ICT support to more than 4,000 KISE users, assisted with information systems, troubleshooting, network support and day-to-day technical operations.",
+    technologies: ["ICT Support", "LAN", "ERP", "Systems Administration"],
+  },
+  {
+    number: "04",
+    period: "September – December 2023",
+    organisation: "Masinde Muliro University of Science and Technology",
+    role: "ICT Attachment",
+    description:
+      "Gained practical exposure to ICT operations, technical support, troubleshooting and the use of information technology in an organisational environment.",
+    technologies: ["IT Support", "Troubleshooting", "Computer Systems"],
+  },
+];
+
+const projects = [
+  {
+    number: "01",
+    category: "E-commerce & Technology",
+    title: "WAAJ Marketplace",
+    description:
+      "A technology-powered African marketplace concept connecting buyers and sellers, with a long-term vision around payments, logistics, data and AI.",
+    stack: ["React", "JavaScript", "CSS", "Vite"],
+    link: "https://waaj-marketplace.vercel.app/",
+    linkLabel: "Explore marketplace",
+  },
+  {
+    number: "02",
+    category: "Personal Brand & Web Development",
+    title: "Osmond's Portfolio",
+    description:
+      "A personal professional platform showcasing my work across information systems, data analytics, technology and web development.",
+    stack: ["React", "TypeScript", "CSS", "Vite"],
+    link: "https://osmond-portfolio-ph7g.vercel.app/",
+    linkLabel: "View live website",
+  },
+  {
+    number: "03",
+    category: "Data & Business Intelligence",
+    title: "Management Dashboards",
+    description:
+      "Dashboard development concepts focused on presenting business information, performance indicators and insights in a clear, useful format.",
+    stack: ["React", "SQL", "Python", "Data Visualisation"],
+    link: "",
+    linkLabel: "Project concept",
+  },
+  {
+    number: "04",
+    category: "Productivity & Automation",
+    title: "Proposal Generator",
+    description:
+      "A web-based concept exploring how structured information and automation can simplify the preparation of professional proposals.",
+    stack: ["Web Development", "JavaScript", "UI Design"],
+    link: "",
+    linkLabel: "Project concept",
+  },
+];
+
+function OALogo({ light = false }: { light?: boolean }) {
   return (
     <div
       className={`oa-logo ${light ? "oa-logo-light" : ""}`}
-      style={{ width: size, height: size }}
       aria-label="Osmond Ajwang' Odera logo"
     >
-      <svg
-        viewBox="0 0 100 100"
-        role="img"
-        aria-labelledby="oaLogoTitle"
-      >
-        <title id="oaLogoTitle">OA geometric monogram</title>
-
-        {/* Outer O structure */}
+      <svg viewBox="0 0 100 100" fill="none" role="img">
         <path
           className="oa-logo-outer"
-          d="
-            M50 7
-            C26.25 7 7 26.25 7 50
-            C7 73.75 26.25 93 50 93
-            C73.75 93 93 73.75 93 50
-            C93 26.25 73.75 7 50 7
-            Z
-          "
+          d="M50 5 L91 28 L91 72 L50 95 L9 72 L9 28 Z"
         />
-
-        {/* Inner O cut-out */}
         <path
           className="oa-logo-inner"
-          d="
-            M50 22
-            C34.54 22 22 34.54 22 50
-            C22 65.46 34.54 78 50 78
-            C65.46 78 78 65.46 78 50
-            C78 34.54 65.46 22 50 22
-            Z
-          "
+          d="M50 17 L80 34 L80 66 L50 83 L20 66 L20 34 Z"
         />
-
-        {/* A left architectural stroke */}
         <path
           className="oa-logo-a"
-          d="
-            M28 74
-            L46.5 27
-            L53.5 27
-            L72 74
-          "
+          d="M29 69 L50 28 L71 69"
         />
-
-        {/* A center bar */}
         <path
           className="oa-logo-a-bar"
-          d="
-            M36.5 57
-            L63.5 57
-          "
+          d="M39 55 H61 L66 64 H34 Z"
         />
-
-        {/* A center connection */}
         <path
           className="oa-logo-a-core"
-          d="
-            M50 27
-            L50 57
-          "
+          d="M50 39 L57 53 H43 Z"
         />
       </svg>
     </div>
   );
 }
 
-/* =========================================================
-   SMALL ICONS
-   ========================================================= */
-
-function ArrowIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M5 12h13" />
-      <path d="M13 6l6 6-6 6" />
-    </svg>
-  );
-}
-
-function WhatsAppIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M20.1 11.6a8.1 8.1 0 0 1-11.9 7.1L4 20l1.3-4a8.1 8.1 0 1 1 14.8-4.4Z" />
-      <path d="M8.6 8.4c.2-.4.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.6.7c-.1.1-.1.3 0 .5.4.7 1 1.3 1.7 1.7.2.1.4.1.5 0l.7-.6c.2-.2.4-.2.6-.1l1.7.7c.3.1.4.3.4.5v.5c0 .3-.1.5-.5.7-.5.2-1.1.2-1.7 0-1-.4-2.1-1-3-1.9-.9-.9-1.5-2-1.9-3-.2-.6-.2-1.2 0-1.7Z" />
-    </svg>
-  );
-}
-
-function MailIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="3" y="5" width="18" height="14" rx="2" />
-      <path d="m4 7 8 6 8-6" />
-    </svg>
-  );
-}
-
-function PhoneIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M7 3h3l1.5 4-2 1.5a15 15 0 0 0 6 6l1.5-2 4 1.5v3c0 1.1-.9 2-2 2C10.2 19 5 13.8 5 5c0-1.1.9-2 2-2Z" />
-    </svg>
-  );
-}
-
-/* =========================================================
-   SERVICES
-   ========================================================= */
-
-const services = [
-  {
-    number: "01",
-    title: "Information Systems",
-    description:
-      "Support, maintain and improve digital systems that help organizations operate efficiently.",
-    tags: ["Systems", "ERP", "Support"],
-  },
-  {
-    number: "02",
-    title: "Data Analytics & BI",
-    description:
-      "Turn organizational data into useful insights, KPI dashboards and decision-support information.",
-    tags: ["SQL", "Python", "Dashboards"],
-  },
-  {
-    number: "03",
-    title: "Full-Stack Web Development",
-    description:
-      "Build modern responsive websites and web applications with practical user-focused interfaces.",
-    tags: ["React", "JavaScript", "Web"],
-  },
-  {
-    number: "04",
-    title: "Laptop Repair & Maintenance",
-    description:
-      "Troubleshoot hardware and software problems, system issues, installations and general laptop maintenance.",
-    tags: ["Hardware", "Software", "Maintenance"],
-  },
-  {
-    number: "05",
-    title: "Phone Repair & Support",
-    description:
-      "Provide practical phone troubleshooting, software support and device assistance.",
-    tags: ["Devices", "Troubleshooting", "Support"],
-  },
-  {
-    number: "06",
-    title: "Remote IT Support",
-    description:
-      "Assist users remotely with technical problems, software configuration and everyday ICT challenges.",
-    tags: ["Remote", "ICT", "Technical"],
-  },
-  {
-    number: "07",
-    title: "CV & Resume Optimization",
-    description:
-      "Improve CV structure, clarity and presentation to communicate professional experience effectively.",
-    tags: ["CV", "Career", "Editing"],
-  },
-  {
-    number: "08",
-    title: "Professional Documents",
-    description:
-      "Prepare and organize proposals, reports, documents and other professional materials.",
-    tags: ["Reports", "Proposals", "Documents"],
-  },
-  {
-    number: "09",
-    title: "Presentations & Design",
-    description:
-      "Create clear presentations, posters and visual communication materials with a professional look.",
-    tags: ["PowerPoint", "Design", "Visuals"],
-  },
-];
-
-/* =========================================================
-   EXPERIENCE
-   ========================================================= */
-
-const experiences = [
-  {
-    period: "JUL 2026 — PRESENT",
-    company: "CPF GROUP",
-    role: "Data Analytics & Business Intelligence Intern",
-    description:
-      "Working on data analytics, management dashboards, data integration and business intelligence initiatives.",
-    technologies: ["React.js", "SQL", "Python", "JavaScript"],
-  },
-  {
-    period: "MAR 2026 — APR 2026",
-    company: "KISE",
-    role: "External ICT Facilitator",
-    description:
-      "Provided ICT-related facilitation and technical support within an institutional environment.",
-    technologies: ["ICT Support", "Training", "Technical Support"],
-  },
-  {
-    period: "MAR 2025 — MAR 2026",
-    company: "KISE / PUBLIC SERVICE COMMISSION",
-    role: "ICT Intern",
-    description:
-      "Provided first-level ICT support, hardware and software troubleshooting, network support and institutional systems assistance.",
-    technologies: ["IT Support", "LAN", "ERP", "Systems"],
-  },
-  {
-    period: "SEP 2023 — DEC 2023",
-    company: "MMUST",
-    role: "ICT Attachment",
-    description:
-      "Gained practical experience in institutional ICT operations, technical support and computing environments.",
-    technologies: ["ICT", "Support", "Systems"],
-  },
-];
-
-/* =========================================================
-   PROJECTS
-   ========================================================= */
-
-const projects = [
-  {
-    number: "01",
-    category: "E-COMMERCE / REACT",
-    title: "WAAJ Marketplace",
-    description:
-      "A modern marketplace experience built with React, focused on product discovery, shopping flow and responsive user experience.",
-    stack: ["React", "JavaScript", "CSS"],
-  },
-  {
-    number: "02",
-    category: "PERSONAL BRAND / REACT",
-    title: "Osmond Portfolio",
-    description:
-      "A personal technology brand and portfolio bringing together ICT, data analytics, web development and technical services.",
-    stack: ["React", "TypeScript", "CSS"],
-  },
-  {
-    number: "03",
-    category: "DATA / BI",
-    title: "Management Dashboards",
-    description:
-      "Interactive dashboard concepts designed to transform organizational data into clear KPI-driven views.",
-    stack: ["React", "SQL", "Python"],
-  },
-  {
-    number: "04",
-    category: "PRODUCTIVITY / WEB",
-    title: "Proposal Generator",
-    description:
-      "A practical concept for creating structured professional proposals and documents through a web-based workflow.",
-    stack: ["Web", "JavaScript", "UI"],
-  },
-];
-
-/* =========================================================
-   APP
-   ========================================================= */
-
 function App() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  const scrollToSection = (id: SectionId) => {
-    const section = document.getElementById(id);
-
-    if (section) {
-      section.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    }
-
-    setMobileMenuOpen(false);
-  };
+  const closeMenu = () => setMenuOpen(false);
 
   return (
     <div className="site-shell">
-      {/* =====================================================
-          NAVIGATION
-          ===================================================== */}
-
+      {/* NAVIGATION */}
       <header className="navbar">
         <div className="nav-container">
-          <button
-            className="brand"
-            onClick={() => scrollToSection("home")}
-            aria-label="Go to home"
-          >
-            <OALogo size={48} />
+          <a href="#home" className="brand" onClick={closeMenu}>
+            <OALogo />
+            <div className="brand-text">
+              OSMOND AJWANG'
+              <span>Technology • Data • Systems</span>
+            </div>
+          </a>
 
-            <span className="brand-text">
-              <strong>OSMOND</strong>
-              <small>AJWANG' ODERA</small>
-            </span>
-          </button>
-
-          <nav className="desktop-nav">
+          <nav className="desktop-nav" aria-label="Main navigation">
             {navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-              >
+              <a key={item.id} href={`#${item.id}`}>
                 {item.label}
-              </button>
+              </a>
             ))}
           </nav>
 
           <a
             className="nav-whatsapp"
-            href="https://wa.me/254784975138?text=Hello%20Osmond%2C%20I%20would%20like%20to%20discuss%20a%20project."
+            href={WHATSAPP_URL}
             target="_blank"
             rel="noreferrer"
           >
-            <WhatsAppIcon />
-            <span>Let's Talk</span>
+            Let's Talk ↗
           </a>
 
           <button
             className="mobile-menu-button"
-            onClick={() => setMobileMenuOpen((open) => !open)}
-            aria-label="Toggle menu"
-            aria-expanded={mobileMenuOpen}
+            type="button"
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(!menuOpen)}
           >
-            <span />
-            <span />
-            <span />
+            {menuOpen ? "×" : "☰"}
           </button>
         </div>
 
-        {mobileMenuOpen && (
-          <div className="mobile-nav">
+        {menuOpen && (
+          <nav className="mobile-nav" aria-label="Mobile navigation">
             {navItems.map((item) => (
-              <button
+              <a
                 key={item.id}
-                onClick={() => scrollToSection(item.id)}
+                href={`#${item.id}`}
+                onClick={closeMenu}
               >
                 {item.label}
-              </button>
+              </a>
             ))}
-
-            <a
-              href="https://wa.me/254784975138?text=Hello%20Osmond%2C%20I%20would%20like%20to%20discuss%20a%20project."
-              target="_blank"
-              rel="noreferrer"
-            >
-              <WhatsAppIcon />
-              WhatsApp
+            <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">
+              Contact me on WhatsApp ↗
             </a>
-          </div>
+          </nav>
         )}
       </header>
 
       <main>
-        {/* ===================================================
-            HERO
-            =================================================== */}
-
-        <section id="home" className="hero-section">
+        {/* HERO */}
+        <section className="hero-section" id="home">
           <div className="hero-background-grid" />
 
           <div className="hero-container">
             <div className="hero-copy">
               <div className="eyebrow">
                 <span className="eyebrow-line" />
-                TECHNOLOGY • DATA • SYSTEMS
+                INFORMATION TECHNOLOGY PROFESSIONAL
               </div>
 
               <h1>
-                Building with
-                <span> Technology.</span>
+                Building with Technology.
                 <br />
-                Solving with
-                <span> Data.</span>
+                Solving with <span>Data.</span>
                 <br />
-                Creating for
-                <span> People.</span>
+                Creating for People.
               </h1>
 
               <p className="hero-description">
-                I'm <strong>Osmond Ajwang' Odera</strong>, an ICT professional
-                focused on information systems, data analytics, web
-                development and practical technology solutions.
+                I'm Osmond Ajwang' Odera, a Computer Science graduate and
+                technology professional working across information systems,
+                data analytics, business intelligence and web development.
+                I turn practical challenges into useful technology solutions.
               </p>
 
               <div className="hero-roles">
                 <span>Information Systems</span>
                 <span>Data Analyst</span>
-                <span>Full-Stack Web Developer</span>
-                <span>Laptop & Phone Technician</span>
+                <span>Web Developer</span>
+                <span>IT Support</span>
               </div>
 
               <div className="hero-actions">
-                <button
-                  className="primary-button"
-                  onClick={() => scrollToSection("services")}
-                >
-                  Explore My Services
-                  <ArrowIcon />
-                </button>
+                <a className="primary-button" href="#projects">
+                  Explore My Work ↗
+                </a>
+                <a className="secondary-button" href="#contact">
+                  Get In Touch
+                </a>
 
                 <a
                   className="secondary-button"
-                  href="https://wa.me/254784975138?text=Hello%20Osmond%2C%20I%20would%20like%20to%20discuss%20a%20project."
-                  target="_blank"
-                  rel="noreferrer"
+                  href="/Osmond-Ajwang-Odera-CV.pdf"
+                  download
                 >
-                  <WhatsAppIcon />
-                  Talk on WhatsApp
+                  Download My CV ↓
                 </a>
               </div>
 
               <div className="hero-meta">
-                <div>
-                  <strong>DATA & BI</strong>
-                  <span>Insight driven</span>
-                </div>
-
-                <div>
-                  <strong>WEB & IT</strong>
-                  <span>Technology focused</span>
-                </div>
-
-                <div>
-                  <strong>KENYA</strong>
-                  <span>Open to opportunities</span>
-                </div>
+                <span>Based in Kenya</span>
+                <span>Technology • Data • Innovation</span>
               </div>
             </div>
 
             <div className="hero-visual">
+              <div className="hero-glow" />
               <div className="visual-orbit orbit-one" />
               <div className="visual-orbit orbit-two" />
               <div className="visual-orbit orbit-three" />
 
-              <div className="hero-glow" />
-
               <div className="profile-frame">
-                <div className="profile-image">
-                  {/* =================================================
-                      WHEN YOU HAVE YOUR PHOTO:
-                      Put the image here as:
-                      public/osmond-photo.jpg
-
-                      Then replace the OALogo below with:
-
-                      <img
-                        src="/osmond-photo.jpg"
-                        alt="Osmond Ajwang' Odera"
-                      />
-                      ================================================= */}
-
-                  <OALogo size={170} light />
-
-                  <div className="profile-initials">OA</div>
-                </div>
-
+                {/* Replace this initials placeholder with your photo later. */}
+                <img
+                  className="profile-image"
+                  src="/profile-photo.webp"
+                  alt="Osmond Ajwang' Odera"
+                />
                 <div className="profile-caption">
-                  <span>OSMOND AJWANG' ODERA</span>
-                  <strong>Technology • Data • Systems</strong>
+                  Osmond Ajwang' Odera
                 </div>
               </div>
 
               <div className="floating-card floating-card-top">
-                <span className="floating-icon">01</span>
-                <div>
-                  <strong>DATA & BI</strong>
-                  <small>Turning data into insight</small>
-                </div>
+                <span className="floating-icon">✦</span>
+                Technology & Data
               </div>
 
               <div className="floating-card floating-card-bottom">
                 <span className="status-dot" />
-                <div>
-                  <strong>AVAILABLE</strong>
-                  <small>For projects & opportunities</small>
-                </div>
+                Open to opportunities
               </div>
             </div>
           </div>
 
-          <button
-            className="scroll-indicator"
-            onClick={() => scrollToSection("about")}
-            aria-label="Scroll to about"
-          >
-            <span>SCROLL TO EXPLORE</span>
+          <div className="scroll-indicator">
+            SCROLL TO EXPLORE
             <span className="scroll-line" />
-          </button>
+          </div>
         </section>
 
-        {/* ===================================================
-            ABOUT
-            =================================================== */}
-
-        <section id="about" className="section about-section">
+        {/* ABOUT */}
+        <section className="section about-section" id="about">
           <div className="section-container">
             <div className="section-heading">
-              <span className="section-number">01</span>
-
-              <div>
-                <span className="section-label">ABOUT ME</span>
-
-                <h2>
-                  Technology should
-                  <br />
-                  <span>solve real problems.</span>
-                </h2>
-              </div>
+              <span className="section-number">01 / ABOUT ME</span>
+              <h2>Technology with a human purpose.</h2>
+              <p>
+                I believe technology should do more than function. It should
+                solve problems, create opportunities and make work easier.
+              </p>
             </div>
 
             <div className="about-grid">
               <div className="about-main">
                 <p className="large-text">
-                  I am a Computer Science graduate with hands-on experience
-                  across <strong>ICT support, information systems, data
-                  analytics, web development and technical operations.</strong>
+                  I connect technology, data and people to create practical
+                  solutions that make a difference.
                 </p>
 
                 <p>
-                  My work sits at the intersection of people, technology and
-                  information. I enjoy understanding a problem, breaking it
-                  down and building a practical solution that people can
-                  actually use.
+                  I hold a Bachelor of Science degree in Computer Science
+                  from Kabarak University. My professional experience spans
+                  ICT support, information systems, data analytics,
+                  business intelligence and web development.
                 </p>
 
                 <p>
-                  From troubleshooting a laptop or phone to developing
-                  dashboards and web applications, my approach is simple:
-                  understand the need, build carefully and keep improving.
+                  From supporting thousands of users to exploring modern
+                  web technologies and data-driven solutions, I enjoy
+                  understanding challenges and finding better ways to solve
+                  them.
                 </p>
 
-                <button
-                  className="text-button"
-                  onClick={() => scrollToSection("experience")}
-                >
-                  Explore My Experience
-                  <ArrowIcon />
-                </button>
+                <a className="text-button" href="#contact">
+                  Let's work together ↗
+                </a>
               </div>
 
               <div className="expertise-panel">
-                <div className="expertise-header">
-                  <span>CORE EXPERTISE</span>
-                  <OALogo size={34} />
-                </div>
-
+                <div className="expertise-header">Areas of Expertise</div>
                 <div className="expertise-list">
                   {[
                     "Computer Science",
@@ -588,13 +402,12 @@ function App() {
                     "Data Analytics",
                     "Business Intelligence",
                     "Full-Stack Development",
-                    "IT Support",
+                    "IT Support & Administration",
                     "Network Administration",
-                    "Laptop & Phone Repair",
-                  ].map((item, index) => (
-                    <div key={item} className="expertise-item">
-                      <span>0{index + 1}</span>
-                      <strong>{item}</strong>
+                    "Laptop & Phone Support",
+                  ].map((item) => (
+                    <div className="expertise-item" key={item}>
+                      {item}
                     </div>
                   ))}
                 </div>
@@ -603,97 +416,69 @@ function App() {
 
             <div className="stats-grid">
               <div className="stat-card">
-                <strong>1+</strong>
-                <span>Years Professional Experience</span>
+                <strong>4,000+</strong>
+                <span>Users supported</span>
               </div>
-
               <div className="stat-card">
-                <strong>4000+</strong>
-                <span>Users Supported</span>
+                <strong>4+</strong>
+                <span>Professional experiences</span>
               </div>
-
               <div className="stat-card">
                 <strong>10+</strong>
-                <span>Projects & Concepts</span>
+                <span>Skills and technology areas</span>
               </div>
-
               <div className="stat-card">
                 <strong>100%</strong>
-                <span>Commitment to the Work</span>
+                <span>Commitment to learning</span>
               </div>
             </div>
           </div>
         </section>
 
-        {/* ===================================================
-            SERVICES
-            =================================================== */}
-
-        <section id="services" className="section services-section">
+        {/* SERVICES */}
+        <section className="section services-section" id="services">
           <div className="section-container">
             <div className="section-heading services-heading">
-              <span className="section-number">02</span>
-
-              <div>
-                <span className="section-label">WHAT I DO</span>
-
-                <h2>
-                  Practical technology
-                  <br />
-                  <span>for real-world needs.</span>
-                </h2>
-              </div>
+              <span className="section-number">02 / WHAT I DO</span>
+              <h2>Practical skills. Real solutions.</h2>
+              <p>
+                Technology and professional services designed to help
+                individuals, teams and organisations move forward.
+              </p>
             </div>
 
             <div className="services-grid">
               {services.map((service) => (
-                <article className="service-card" key={service.number}>
-                  <div className="service-top">
-                    <span>{service.number}</span>
-
-                    <ArrowIcon />
-                  </div>
-
+                <article className="service-card" key={service.title}>
+                  <div className="service-top">{service.icon}</div>
                   <h3>{service.title}</h3>
-
                   <p>{service.description}</p>
-
-                  <div className="tag-row">
-                    {service.tags.map((tag) => (
-                      <span key={tag}>{tag}</span>
-                    ))}
-                  </div>
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        {/* ===================================================
-            EXPERIENCE
-            =================================================== */}
-
-        <section id="experience" className="section experience-section">
+        {/* EXPERIENCE */}
+        <section className="section experience-section" id="experience">
           <div className="section-container">
             <div className="section-heading">
-              <span className="section-number">03</span>
-
-              <div>
-                <span className="section-label">EXPERIENCE</span>
-
-                <h2>
-                  Learning by
-                  <br />
-                  <span>doing.</span>
-                </h2>
-              </div>
+              <span className="section-number">03 / EXPERIENCE</span>
+              <h2>Where I've contributed.</h2>
+              <p>
+                My professional journey through ICT support, technology
+                facilitation and data analytics.
+              </p>
             </div>
 
             <div className="experience-list">
-              {experiences.map((experience, index) => (
-                <article className="experience-item" key={experience.role}>
+              {experiences.map((experience) => (
+                <article
+                  className="experience-item"
+                  key={experience.number}
+                >
                   <div className="experience-index">
-                    0{index + 1}
+                    {experience.number}
                   </div>
 
                   <div className="experience-period">
@@ -701,8 +486,8 @@ function App() {
                   </div>
 
                   <div className="experience-content">
-                    <span>{experience.company}</span>
-                    <h3>{experience.role}</h3>
+                    <h3>{experience.organisation}</h3>
+                    <h4>{experience.role}</h4>
                     <p>{experience.description}</p>
 
                     <div className="technology-list">
@@ -717,37 +502,30 @@ function App() {
           </div>
         </section>
 
-        {/* ===================================================
-            PROJECTS
-            =================================================== */}
-
-        <section id="projects" className="section projects-section">
+        {/* PROJECTS */}
+        <section className="section projects-section" id="projects">
           <div className="section-container">
             <div className="section-heading projects-heading">
-              <span className="section-number">04</span>
-
-              <div>
-                <span className="section-label">SELECTED WORK</span>
-
-                <h2>
-                  Ideas turned
-                  <br />
-                  <span>into digital products.</span>
-                </h2>
-              </div>
+              <span className="section-number">04 / SELECTED WORK</span>
+              <h2>Ideas becoming solutions.</h2>
+              <p>
+                A selection of projects and concepts reflecting my interests
+                in technology, data, business and digital experiences.
+              </p>
             </div>
 
             <div className="projects-grid">
               {projects.map((project) => (
                 <article className="project-card" key={project.number}>
-                  <div className="project-number">{project.number}</div>
+                  <span className="project-number">
+                    PROJECT / {project.number}
+                  </span>
 
-                  <div className="project-category">
+                  <span className="project-category">
                     {project.category}
-                  </div>
+                  </span>
 
                   <h3>{project.title}</h3>
-
                   <p>{project.description}</p>
 
                   <div className="project-stack">
@@ -756,186 +534,151 @@ function App() {
                     ))}
                   </div>
 
-                  <div className="project-arrow">
-                    <ArrowIcon />
-                  </div>
+                  {project.link ? (
+                    <a
+                      className="project-arrow"
+                      href={project.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Open ${project.title}`}
+                    >
+                      ↗
+                    </a>
+                  ) : (
+                    <span className="project-arrow" aria-label="Concept">
+                      ✦
+                    </span>
+                  )}
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        {/* ===================================================
-            DATA + AI
-            =================================================== */}
-
-        <section className="section intelligence-section">
+        {/* DATA & AI */}
+        <section
+          className="section intelligence-section"
+          id="intelligence"
+        >
           <div className="section-container">
+            <div className="section-heading">
+              <span className="section-number">05 / THE FUTURE</span>
+              <h2>Exploring Data & Intelligence.</h2>
+              <p>
+                Building a deeper understanding of how data, automation
+                and artificial intelligence can solve meaningful problems.
+              </p>
+            </div>
+
             <div className="intelligence-grid">
-              <div>
-                <span className="section-label">DATA & AI</span>
+              <div className="data-visual">
+                <div className="data-grid" />
+                <span className="data-dot data-dot-1" />
+                <span className="data-dot data-dot-2" />
+                <span className="data-dot data-dot-3" />
+                <span className="data-dot data-dot-4" />
+                <span className="data-dot data-dot-5" />
 
-                <h2>
-                  From raw data
-                  <br />
-                  <span>to useful intelligence.</span>
-                </h2>
+                <div className="data-center">DATA</div>
 
-                <p>
-                  My current professional direction combines data analytics,
-                  business intelligence, software development and emerging AI
-                  technologies.
-                </p>
-
-                <button
-                  className="primary-button"
-                  onClick={() => scrollToSection("contact")}
-                >
-                  Start a Conversation
-                  <ArrowIcon />
-                </button>
+                <span className="data-label label-one">Analytics</span>
+                <span className="data-label label-two">AI</span>
+                <span className="data-label label-three">Insights</span>
+                <span className="data-label label-four">Innovation</span>
               </div>
 
-              <div className="data-visual">
-                <div className="data-grid">
-                  {Array.from({ length: 36 }).map((_, index) => (
-                    <span
-                      key={index}
-                      className={`data-dot data-dot-${(index % 5) + 1}`}
-                    />
-                  ))}
-                </div>
-
-                <div className="data-center">
-                  <OALogo size={95} light />
-
-                  <span>OA</span>
-                  <small>DATA / AI / SYSTEMS</small>
-                </div>
-
-                <div className="data-label label-one">
-                  SQL
-                </div>
-
-                <div className="data-label label-two">
-                  PYTHON
-                </div>
-
-                <div className="data-label label-three">
-                  BI
-                </div>
-
-                <div className="data-label label-four">
-                  AI
-                </div>
+              <div>
+                <h3>
+                  From information to insight. From insight to impact.
+                </h3>
+                <p>
+                  I am particularly interested in the intersection of
+                  business intelligence, data engineering, machine learning
+                  and artificial intelligence.
+                </p>
+                <p>
+                  My goal is to keep developing the technical and analytical
+                  skills needed to build intelligent, useful and responsible
+                  technology solutions.
+                </p>
+                <a className="primary-button" href="#contact">
+                  Connect With Me ↗
+                </a>
               </div>
             </div>
           </div>
         </section>
 
-        {/* ===================================================
-            CONTACT
-            =================================================== */}
-
-        <section id="contact" className="section contact-section">
+        {/* CONTACT */}
+        <section className="section contact-section" id="contact">
           <div className="section-container">
             <div className="contact-box">
               <div className="contact-main">
-                <span className="section-label">CONTACT</span>
-
-                <h2>
-                  Have an idea?
-                  <br />
-                  <span>Let's build it.</span>
-                </h2>
-
+                <span className="section-number">06 / GET IN TOUCH</span>
+                <h2>Have an idea? Let's make it happen.</h2>
                 <p>
-                  Whether you need technical support, a website, data
-                  analytics, a dashboard, device assistance or a technology
-                  conversation, let's talk.
+                  Whether you have a project, an opportunity, a technical
+                  challenge or simply want to connect, I'd be glad to hear
+                  from you.
                 </p>
 
-                <a
-                  className="primary-button"
-                  href="https://wa.me/254784975138?text=Hello%20Osmond%2C%20I%20would%20like%20to%20discuss%20a%20project."
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <WhatsAppIcon />
-                  Message Me on WhatsApp
-                </a>
+                <div className="hero-actions">
+                  <a
+                    className="primary-button"
+                    href={WHATSAPP_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Chat on WhatsApp ↗
+                  </a>
+
+                  <a
+                    className="secondary-button"
+                    href={`mailto:${EMAIL}`}
+                  >
+                    Send an Email
+                  </a>
+                </div>
               </div>
 
               <div className="contact-details">
-                <a href="mailto:callmeosmond@gmail.com">
-                  <span className="contact-icon">
-                    <MailIcon />
-                  </span>
-
-                  <div>
-                    <small>EMAIL</small>
-                    <strong>callmeosmond@gmail.com</strong>
-                  </div>
+                <a href={`mailto:${EMAIL}`}>
+                  <span className="contact-icon">✉</span>
+                  <span>{EMAIL}</span>
                 </a>
 
-                <a href="tel:+254784975138">
-                  <span className="contact-icon">
-                    <PhoneIcon />
-                  </span>
-
-                  <div>
-                    <small>PHONE</small>
-                    <strong>+254 784 975 138</strong>
-                  </div>
+                <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">
+                  <span className="contact-icon">◉</span>
+                  <span>{PHONE} · WhatsApp</span>
                 </a>
 
-                <a
-                  href="https://wa.me/254784975138"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <span className="contact-icon">
-                    <WhatsAppIcon />
-                  </span>
-
-                  <div>
-                    <small>WHATSAPP</small>
-                    <strong>+254 784 975 138</strong>
-                  </div>
-                </a>
+                <div>
+                  <span className="contact-icon">⌖</span>
+                  <span>Kenya</span>
+                </div>
               </div>
             </div>
           </div>
         </section>
       </main>
 
-      {/* =====================================================
-          FOOTER
-          ===================================================== */}
-
+      {/* FOOTER */}
       <footer className="footer">
         <div className="footer-container">
           <div className="footer-brand">
-            <OALogo size={42} light />
-
-            <div>
-              <strong>OSMOND AJWANG' ODERA</strong>
-              <span>Technology • Data • Systems</span>
-            </div>
+            <OALogo light />
+            <span>Osmond Ajwang' Odera</span>
           </div>
 
-          <p>
-            © {new Date().getFullYear()} Osmond Ajwang' Odera. Built with
-            technology and purpose.
-          </p>
+          <p>Technology • Data • Systems</p>
 
-          <button
-            className="back-top"
-            onClick={() => scrollToSection("home")}
-          >
-            BACK TO TOP
-            <ArrowIcon />
-          </button>
+          <a className="back-top" href="#home">
+            Back to top ↑
+          </a>
+        </div>
+
+        <div className="footer-container">
+          <p>© {new Date().getFullYear()} Osmond Ajwang' Odera. All rights reserved.</p>
         </div>
       </footer>
     </div>

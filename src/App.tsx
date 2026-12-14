@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./index.css";
 
 type SectionId =
@@ -15,7 +15,7 @@ const EMAIL = "ochiengajwang21@gmail.com";
 const PHONE = "+254 784 975 138";
 
 const WHATSAPP_URL =
-  "https://wa.me/254784975138?text=Hello%20Osmond%2C%20I%20would%20like%20to%20discuss%20a%20project.";
+  "https://wa.me/254784975138?text=Hello%20Osmond%2C%20I%20would%20like%20to%20discuss%20a%20project";
 
 const navItems: { label: string; id: SectionId }[] = [
   { label: "Home", id: "home" },
@@ -141,7 +141,7 @@ const projects = [
     description:
       "A personal professional platform showcasing my work across information systems, data analytics, technology and web development.",
     stack: ["React", "TypeScript", "CSS", "Vite"],
-    link: "https://osmond-portfolio-ph7g.vercel.app/",
+    link: "https://osmond-portfolio-ph7g7.vercel.app/",
     linkLabel: "View live website",
   },
   {
@@ -181,31 +181,45 @@ function OALogo({ light = false }: { light?: boolean }) {
           className="oa-logo-inner"
           d="M50 17 L80 34 L80 66 L50 83 L20 66 L20 34 Z"
         />
-        <path
-          className="oa-logo-a"
-          d="M29 69 L50 28 L71 69"
-        />
-        <path
-          className="oa-logo-a-bar"
-          d="M39 55 H61 L66 64 H34 Z"
-        />
-        <path
-          className="oa-logo-a-core"
-          d="M50 39 L57 53 H43 Z"
-        />
+        <path className="oa-logo-a" d="M29 69 L50 28 L71 69" />
+        <path className="oa-logo-a-bar" d="M39 55 H61 L66 64 H34 Z" />
+        <path className="oa-logo-a-core" d="M50 39 L57 53 H43 Z" />
       </svg>
     </div>
   );
 }
 
+function ThemeIcon({ darkMode }: { darkMode: boolean }) {
+  return darkMode ? (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+    </svg>
+  ) : (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z" />
+    </svg>
+  );
+}
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [darkMode, setDarkMode] = useState(() => {
+    return localStorage.getItem("osmond-theme") === "dark";
+  });
+
+  useEffect(() => {
+    localStorage.setItem("osmond-theme", darkMode ? "dark" : "light");
+  }, [darkMode]);
 
   const closeMenu = () => setMenuOpen(false);
 
+  const toggleTheme = () => {
+    setDarkMode((current) => !current);
+  };
+
   return (
-    <div className="site-shell">
-      {/* NAVIGATION */}
+    <div className={`site-shell ${darkMode ? "dark-mode" : "light-mode"}`}>
       <header className="navbar">
         <div className="nav-container">
           <a href="#home" className="brand" onClick={closeMenu}>
@@ -224,21 +238,34 @@ function App() {
             ))}
           </nav>
 
-          <a
-            className="nav-whatsapp"
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Let's Talk ↗
-          </a>
+          <div className="nav-actions">
+            <button
+              className="theme-toggle"
+              type="button"
+              onClick={toggleTheme}
+              aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
+              aria-pressed={darkMode}
+              title={darkMode ? "Switch to light mode" : "Switch to dark mode"}
+            >
+              <ThemeIcon darkMode={darkMode} />
+            </button>
+
+            <a
+              className="nav-whatsapp"
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Let's Talk ↗
+            </a>
+          </div>
 
           <button
             className="mobile-menu-button"
             type="button"
             aria-label={menuOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={menuOpen}
-            onClick={() => setMenuOpen(!menuOpen)}
+            onClick={() => setMenuOpen((current) => !current)}
           >
             {menuOpen ? "×" : "☰"}
           </button>
@@ -255,6 +282,17 @@ function App() {
                 {item.label}
               </a>
             ))}
+
+            <button
+              className="theme-toggle mobile-theme-toggle"
+              type="button"
+              onClick={toggleTheme}
+              aria-pressed={darkMode}
+            >
+              <ThemeIcon darkMode={darkMode} />
+              {darkMode ? "Switch to light mode" : "Switch to dark mode"}
+            </button>
+
             <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">
               Contact me on WhatsApp ↗
             </a>
@@ -263,7 +301,6 @@ function App() {
       </header>
 
       <main>
-        {/* HERO */}
         <section className="hero-section" id="home">
           <div className="hero-background-grid" />
 
@@ -303,14 +340,6 @@ function App() {
                 <a className="secondary-button" href="#contact">
                   Get In Touch
                 </a>
-
-                <a
-                  className="secondary-button"
-                  href="/Osmond-Ajwang-Odera-CV.pdf"
-                  download
-                >
-                  Download My CV ↓
-                </a>
               </div>
 
               <div className="hero-meta">
@@ -326,12 +355,10 @@ function App() {
               <div className="visual-orbit orbit-three" />
 
               <div className="profile-frame">
-                {/* Replace this initials placeholder with your photo later. */}
-                <img
-                  className="profile-image"
-                  src="/profile-photo.webp"
-                  alt="Osmond Ajwang' Odera"
-                />
+                <div className="profile-placeholder">
+                  <OALogo light />
+                  <span>OA</span>
+                </div>
                 <div className="profile-caption">
                   Osmond Ajwang' Odera
                 </div>
@@ -355,7 +382,6 @@ function App() {
           </div>
         </section>
 
-        {/* ABOUT */}
         <section className="section about-section" id="about">
           <div className="section-container">
             <div className="section-heading">
@@ -435,7 +461,6 @@ function App() {
           </div>
         </section>
 
-        {/* SERVICES */}
         <section className="section services-section" id="services">
           <div className="section-container">
             <div className="section-heading services-heading">
@@ -459,7 +484,6 @@ function App() {
           </div>
         </section>
 
-        {/* EXPERIENCE */}
         <section className="section experience-section" id="experience">
           <div className="section-container">
             <div className="section-heading">
@@ -473,10 +497,7 @@ function App() {
 
             <div className="experience-list">
               {experiences.map((experience) => (
-                <article
-                  className="experience-item"
-                  key={experience.number}
-                >
+                <article className="experience-item" key={experience.number}>
                   <div className="experience-index">
                     {experience.number}
                   </div>
@@ -502,7 +523,6 @@ function App() {
           </div>
         </section>
 
-        {/* PROJECTS */}
         <section className="section projects-section" id="projects">
           <div className="section-container">
             <div className="section-heading projects-heading">
@@ -541,6 +561,7 @@ function App() {
                       target="_blank"
                       rel="noreferrer"
                       aria-label={`Open ${project.title}`}
+                      title={project.linkLabel}
                     >
                       ↗
                     </a>
@@ -555,7 +576,6 @@ function App() {
           </div>
         </section>
 
-        {/* DATA & AI */}
         <section
           className="section intelligence-section"
           id="intelligence"
@@ -587,7 +607,7 @@ function App() {
                 <span className="data-label label-four">Innovation</span>
               </div>
 
-              <div>
+              <div className="intelligence-copy">
                 <h3>
                   From information to insight. From insight to impact.
                 </h3>
@@ -609,7 +629,6 @@ function App() {
           </div>
         </section>
 
-        {/* CONTACT */}
         <section className="section contact-section" id="contact">
           <div className="section-container">
             <div className="contact-box">
@@ -662,7 +681,6 @@ function App() {
         </section>
       </main>
 
-      {/* FOOTER */}
       <footer className="footer">
         <div className="footer-container">
           <div className="footer-brand">
@@ -677,8 +695,11 @@ function App() {
           </a>
         </div>
 
-        <div className="footer-container">
-          <p>© {new Date().getFullYear()} Osmond Ajwang' Odera. All rights reserved.</p>
+        <div className="footer-container footer-bottom">
+          <p>
+            © {new Date().getFullYear()} Osmond Ajwang' Odera. All rights
+            reserved.
+          </p>
         </div>
       </footer>
     </div>
